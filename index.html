@@ -1,81 +1,33 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Домашний Магазин</title>
-  <meta name="description" content="Интернет-магазин полезных товаров для дома. Быстро, удобно, недорого." />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopiee — вещи для кухни и дома</title>
+  <meta name="description" content="Доски, чайники и текстиль для кухни. Соберите свою подборку товаров для дома в Shopiee.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
 </head>
 <body>
-  <header>
-    <h1>Домашний Магазин</h1>
-    <nav>
-      <ul>
-        <li><a href="#catalog">Каталог</a></li>
-        <li><a href="#about">О нас</a></li>
-        <li><a href="#contacts">Контакты</a></li>
-        <li>
-          <button id="cart-btn" class="cart-icon" aria-label="Корзина"> &#128722; <span id="cart-count">0</span></button>
-        </li>
-      </ul>
-    </nav>
-  </header>
-
-  <main>
-    <section id="catalog">
-      <h2>Каталог товаров</h2>
-      <div id="products-container" class="products">
-        <!-- Товары будут добавлены сюда через JS -->
-      </div>
-    </section>
-
-    <section id="about">
-      <h2>О нас</h2>
-      <p class="desc">Мы верим, что дом - это не просто место, а отражение вашей души. Именно поэтому мы собрали для вас широкий ассортимент товаров, которые помогут создать атмосферу тепла, комфорта и уюта в каждом уголке вашего жилища.
-        Мы предлагаем все, что нужно для обустройства вашего дома: от стильной посуды и кухонных принадлежностей до текстиля, декора и полезных мелочей для организации пространства. Наша команда тщательно отбирает товары, чтобы предложить вам только лучшее: качественные материалы, современный дизайн и функциональность.
-      </p>
-      <h3>Что делает нас особенными?</h3>
-      <ul>
-          <li><b>Широкий выбор.</b> У нас вы найдете все необходимое для создания дома вашей мечты, от классики до современных трендов.</li>
-          <li><b>Качество и надежность.</b> Мы сотрудничаем только с проверенными производителями, гарантируя долговечность и безопасность наших товаров.</li>
-          <li><b>Вдохновение и идеи.</b> Мы не просто продаем товары, мы помогаем вам воплотить ваши идеи в жизнь, предлагая вдохновляющие решения для вашего дома.</li>
-          <li><b>Забота о клиентах.</b> Мы ценим каждого нашего покупателя и стремимся предоставить лучший сервис, от консультации до быстрой доставки.</li>
-      </ul>
-    </section>
-
-    <section id="contacts">
-      <h2>Контакты</h2>
-      <p>Телефон: +7 (999) 123-45-67</p>
-      <p>Email: info@my-shop.example</p>
-      <iframe src="https://www.google.com/maps/embed?pb
-        =!1m18!1m12!1m3!1d4291.745453141256!2d
-        77.39914006293347!3d28.504393188935435!
-        2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1
-        !3m3!1m2!1s0x390ce626851f7009%3A0x62118
-        5133cfd1ad1!2sGeeksforGeeks%20%7C%20
-        Coding%20Classes%20%7C%20Noida!5e0!3m2!1
-        sen!2sin!4v1725395799894!5m2!1sen!2sin" width="100%" height="400" style="border: 0" allowfullscreen=""
-            loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-      </iframe>
-    </section>
-  </main>
-
-  <footer>
-    <p>&copy; 2025 Домашний Магазин</p>
-  </footer>
-
-  <!-- Модальное окно корзины -->
-  <div id="cart-modal" class="modal hidden">
-    <div class="modal-content">
-      <span id="close-cart" class="close">&times;</span>
-      <h2>Ваша корзина</h2>
-      <div id="cart-items"></div>
-      <p class="total">Итого: <span id="total-price">0 ₽</span></p>
-      <button id="checkout-btn">Оформить заказ</button>
+  <header><div class="wrap bar">
+    <a class="brand" href="#catalog" aria-label="Shopiee, на главную"><svg width="35" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 31V14L18 3l15 11v17H3ZM18 31V17M18 25q-9-1-9-9 9 0 9 9Zm0-4q8-1 8-9-8 0-8 9Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>shopiee</a>
+    <nav><a href="#catalog">Каталог</a><a href="#about">О магазине</a><a href="#contacts">Контакты</a></nav>
+    <button id="bag"><svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h14l1.5 13h-17L3 7ZM6 9V6a4 4 0 0 1 8 0v3"/></svg>Корзина <span id="count" aria-live="polite">0</span></button>
+  </div></header>
+  <main id="catalog" class="wrap">
+    <div class="intro"><small>Коллекция для кухни</small>
+      <h1>Вещи для дома</h1>
+      <p>Для утреннего чая, семейного ужина и всего, что между ними.</p>
     </div>
-  </div>
-
-  <script src="script.js"></script>
-</body>
-</html>
+    <div class="tools"><div id="filters" role="group" aria-label="Категории товаров"></div>
+      <select id="sort" aria-label="Сортировка"><option value="base">По умолчанию</option><option value="up">Сначала дешевле</option><option value="down">Сначала дороже</option></select>
+    </div>
+    <section id="items" aria-label="Каталог товаров"></section>
+    <section id="about"><h2>О магазине</h2><p>Shopiee — небольшая подборка для кухни. В ней всего три предмета, которые пригодятся каждый день. У каждой вещи указаны материал, цена и назначение.</p></section>
+  </main>
+  <footer id="contacts"><div class="bar wrap"><b>© 2026 Shopiee</b><span>Учебная витрина</span><a href="mailto:info@my-shop.example">info@my-shop.example</a></div></footer>
+  <dialog aria-labelledby="cartTitle"><div class="bar"><h2 id="cartTitle">Ваша корзина</h2><button id="close" aria-label="Закрыть корзину">×</button></div><div id="lines"></div>
+    <p class="bar"><b>Итого</b><strong id="sum"></strong></p><button id="order">Оформить пробный заказ</button>
+    <p class="hint">Учебный режим. Оплата и доставка не выполняются.</p></dialog>
+  <div id="toast" role="status"></div>
+</body></html>
